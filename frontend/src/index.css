@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #0f172a;
+  color: white;
+  font-family: Inter, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+/* ===== Premium Animated Background ===== */
+
+.gradient-bg{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    z-index:0;
+    pointer-events:none;
+}
+
+.gradient-bg::before,
+.gradient-bg::after{
+    content:"";
+    position:absolute;
+    width:1600px;
+height:1600px;
+    border-radius:50%;
+    filter:blur(220px);
+}
+
+.gradient-bg::before{
+    background: #8b5cf6;
+    opacity: .55;
+    top:-250px;
+    left:-250px;
+    animation:moveOne 18s ease-in-out infinite alternate;
+}
+
+.gradient-bg::after{
+    background:#06b6d4;
+    opacity:.45;
+    bottom:-250px;
+    right:-250px;
+    animation:moveTwo 22s ease-in-out infinite alternate;
+}
+
+@keyframes moveOne{
+  0%{
+    transform:translate(-100px,-100px) scale(1);
+  }
+
+  50%{
+    transform:translate(250px,180px) scale(1.4);
+  }
+
+  100%{
+    transform:translate(-100px,-100px) scale(1);
+  }
+}
+
+@keyframes moveTwo{
+  0%{
+    transform:translate(100px,100px) scale(1);
+  }
+
+  50%{
+    transform:translate(-250px,-180px) scale(1.4);
+  }
+
+  100%{
+    transform:translate(100px,100px) scale(1);
+  }
+}
+
+/* Floating Stars */
+
+.stars{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+}
+
+.stars::before,
+.stars::after{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background-image:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(#60a5fa 1px, transparent 1px),
+        radial-gradient(#c084fc 1px, transparent 1px);
+
+    background-size:
+        140px 140px,
+        220px 220px,
+        300px 300px;
+
+    animation:starsMove 70s linear infinite;
+    opacity:.55;
+}
+
+@keyframes starsMove{
+
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(-500px);
+    }
+
+}
